@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff006e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100" height="100" fill="#0a0e27" rx="15"/>
+  
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="35" fill="none" stroke="url(#grad)" stroke-width="4"/>
+  
+  <!-- Crosshair -->
+  <line x1="50" y1="20" x2="50" y2="80" stroke="url(#grad)" stroke-width="3"/>
+  <line x1="20" y1="50" x2="80" y2="50" stroke="url(#grad)" stroke-width="3"/>
+  
+  <!-- Center dot -->
+  <circle cx="50" cy="50" r="8" fill="url(#grad)"/>
+  
+  <!-- Corner accents -->
+  <path d="M 15 15 L 25 15 L 25 18 L 18 18 L 18 25 L 15 25 Z" fill="#00f2ff" opacity="0.6"/>
+  <path d="M 85 15 L 75 15 L 75 18 L 82 18 L 82 25 L 85 25 Z" fill="#00f2ff" opacity="0.6"/>
+  <path d="M 15 85 L 25 85 L 25 82 L 18 82 L 18 75 L 15 75 Z" fill="#00f2ff" opacity="0.6"/>
+  <path d="M 85 85 L 75 85 L 75 82 L 82 82 L 82 75 L 85 75 Z" fill="#00f2ff" opacity="0.6"/>
+</svg>

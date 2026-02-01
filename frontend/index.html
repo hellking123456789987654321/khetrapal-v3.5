@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super SOC Platform - Security Operations Center</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" fill="none" stroke="#00f2ff" stroke-width="2"/>
+                    <path d="M20 8 L20 32 M8 20 L32 20" stroke="#00f2ff" stroke-width="2"/>
+                    <circle cx="20" cy="20" r="4" fill="#00f2ff"/>
+                </svg>
+                <h1>Super SOC Platform</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                <button class="nav-btn" data-view="events">Events</button>
+                <button class="nav-btn" data-view="alerts">Alerts</button>
+                <button class="nav-btn" data-view="incidents">Incidents</button>
+                <button class="nav-btn" data-view="threats">Threats</button>
+                <button class="nav-btn" data-view="ai">AI Agent</button>
+            </nav>
+            <div class="user-info">
+                <span class="status-dot"></span>
+                <span>Demo User</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <div id="dashboard" class="view active">
+            <div class="dashboard-header">
+                <h2>Security Operations Dashboard</h2>
+                <div class="refresh-info">
+                    <span id="last-update">Loading...</span>
+                    <button class="btn-refresh" onclick="refreshDashboard()">
+                        <svg width="16" height="16" viewBox="0 0 16 16">
+                            <path d="M13 8c0 2.76-2.24 5-5 5s-5-2.24-5-5 2.24-5 5-5V1l4 3.5L8 8V6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2h2z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon events">📊</div>
+                    <div class="stat-info">
+                        <h3 id="stats-events">0</h3>
+                        <p>Security Events</p>
+                        <span class="stat-trend">Last 24h</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon alerts">⚠️</div>
+                    <div class="stat-info">
+                        <h3 id="stats-alerts">0</h3>
+                        <p>Active Alerts</p>
+                        <span class="stat-trend">Needs attention</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon incidents">🚨</div>
+                    <div class="stat-info">
+                        <h3 id="stats-incidents">0</h3>
+                        <p>Open Incidents</p>
+                        <span class="stat-trend">Under investigation</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon threats">🎯</div>
+                    <div class="stat-info">
+                        <h3 id="stats-threats">0</h3>
+                        <p>Threat Indicators</p>
+                        <span class="stat-trend">Active IOCs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dashboard-section">
+                <h3>Recent Security Events</h3>
+                <div id="recent-events" class="data-table"></div>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Active Alerts</h3>
+                <div id="recent-alerts" class="data-table"></div>
+            </div>
+        </div>
+
+        <!-- Events View -->
+        <div id="events" class="view">
+            <div class="view-header">
+                <h2>Security Events</h2>
+                <div class="view-actions">
+                    <input type="text" id="events-search" placeholder="Search events..." class="search-input">
+                    <button class="btn-primary" onclick="loadEvents()">Refresh</button>
+                </div>
+            </div>
+            <div id="events-list" class="data-list"></div>
+        </div>
+
+        <!-- Alerts View -->
+        <div id="alerts" class="view">
+            <div class="view-header">
+                <h2>Security Alerts</h2>
+                <div class="view-actions">
+                    <select id="alerts-severity" class="select-input" onchange="loadAlerts()">
+                        <option value="">All Severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <button class="btn-primary" onclick="loadAlerts()">Refresh</button>
+                </div>
+            </div>
+            <div id="alerts-list" class="data-list"></div>
+        </div>
+
+        <!-- Incidents View -->
+        <div id="incidents" class="view">
+            <div class="view-header">
+                <h2>Security Incidents</h2>
+                <div class="view-actions">
+                    <select id="incidents-status" class="select-input" onchange="loadIncidents()">
+                        <option value="">All Statuses</option>
+                        <option value="open">Open</option>
+                        <option value="investigating">Investigating</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                    <button class="btn-primary" onclick="loadIncidents()">Refresh</button>
+                </div>
+            </div>
+            <div id="incidents-list" class="data-list"></div>
+        </div>
+
+        <!-- Threats View -->
+        <div id="threats" class="view">
+            <div class="view-header">
+                <h2>Threat Intelligence</h2>
+                <div class="view-actions">
+                    <select id="threats-type" class="select-input" onchange="loadThreats()">
+                        <option value="">All Types</option>
+                        <option value="ip">IP Address</option>
+                        <option value="domain">Domain</option>
+                        <option value="url">URL</option>
+                        <option value="hash">File Hash</option>
+                    </select>
+                    <button class="btn-primary" onclick="loadThreats()">Refresh</button>
+                </div>
+            </div>
+            <div id="threats-list" class="data-list"></div>
+        </div>
+
+        <!-- AI Agent View -->
+        <div id="ai" class="view">
+            <div class="view-header">
+                <h2>AI Security Agent</h2>
+                <p class="subtitle">Natural language queries powered by multi-agent AI system</p>
+            </div>
+            
+            <div class="ai-container">
+                <div class="ai-input-section">
+                    <textarea 
+                        id="ai-query-input" 
+                        class="ai-textarea" 
+                        placeholder="Ask the AI agent anything about your security posture...&#10;&#10;Examples:&#10;• What are the top threats today?&#10;• Show me all critical alerts from the last hour&#10;• Analyze suspicious activity from 192.168.1.100&#10;• What incidents need immediate attention?"
+                        rows="6"
+                    ></textarea>
+                    <button class="btn-primary btn-ai" onclick="submitAIQuery()">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 0L12 8H20L14 13L16 20L10 15L4 20L6 13L0 8H8L10 0Z"/>
+                        </svg>
+                        Query AI Agent
+                    </button>
+                </div>
+
+                <div id="ai-response" class="ai-response"></div>
+
+                <div class="ai-examples">
+                    <h4>Quick Actions:</h4>
+                    <button class="btn-example" onclick="quickAIQuery('Show me the security summary for today')">
+                        📊 Today's Security Summary
+                    </button>
+                    <button class="btn-example" onclick="quickAIQuery('What are the highest priority threats?')">
+                        🎯 Priority Threats
+                    </button>
+                    <button class="btn-example" onclick="quickAIQuery('List all unresolved incidents')">
+                        🚨 Unresolved Incidents
+                    </button>
+                    <button class="btn-example" onclick="quickAIQuery('Analyze recent failed login attempts')">
+                        🔐 Failed Logins Analysis
+                    </button>
+                </div>
+
+                <div class="ai-decisions-section">
+                    <h3>AI Autonomous Decisions</h3>
+                    <div id="ai-decisions" class="data-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Status Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
